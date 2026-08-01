@@ -1,0 +1,214 @@
+:root {
+  --bg: #0b1020;
+  --panel: rgba(16, 22, 40, 0.92);
+  --accent: #5b8cff;
+  --accent2: #8a5bff;
+  --text: #e8ecf6;
+  --muted: #9aa4bf;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+#scene {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Crosshair */
+#crosshair {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 22px;
+  pointer-events: none;
+  user-select: none;
+  z-index: 5;
+  display: none;
+}
+body.playing #crosshair { display: block; }
+
+/* World name badge */
+#worldName {
+  position: fixed;
+  top: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 6px 16px;
+  background: rgba(10, 14, 28, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 999px;
+  font-size: 14px;
+  letter-spacing: 0.3px;
+  color: var(--text);
+  z-index: 5;
+  pointer-events: none;
+  backdrop-filter: blur(6px);
+  max-width: 80vw;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Overlays */
+#playOverlay, #genPanel {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(1200px 800px at 50% -10%, rgba(90, 140, 255, 0.18), transparent 60%),
+              rgba(4, 7, 16, 0.72);
+  backdrop-filter: blur(4px);
+}
+#genPanel {
+  align-items: flex-start;
+  justify-content: flex-end;
+  background: none;
+  backdrop-filter: none;
+  pointer-events: none;
+}
+#genPanel .panel { pointer-events: auto; }
+
+.hidden { display: none !important; }
+
+.panel {
+  width: min(440px, 92vw);
+  background: var(--panel);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 18px;
+  padding: 22px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+  margin: 16px;
+}
+
+#playOverlay .panel { text-align: center; }
+
+h1 {
+  margin: 0 0 6px;
+  font-size: 30px;
+  background: linear-gradient(90deg, var(--accent), var(--accent2));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+h2 { margin: 0; font-size: 20px; }
+
+.rowHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+p { color: var(--muted); line-height: 1.5; margin: 8px 0; }
+.hint { font-size: 12.5px; margin-top: 16px; }
+.small { font-size: 12px; }
+.muted { color: var(--muted); }
+
+kbd {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 5px;
+  padding: 1px 6px;
+  font-size: 11px;
+}
+
+label {
+  display: block;
+  margin: 14px 0 6px;
+  font-size: 13px;
+  color: var(--text);
+  font-weight: 600;
+}
+
+textarea, input, select {
+  width: 100%;
+  padding: 11px 13px;
+  background: rgba(0, 0, 0, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 10px;
+  color: var(--text);
+  font-size: 14px;
+  font-family: inherit;
+  resize: vertical;
+}
+textarea:focus, input:focus, select:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  border-radius: 10px;
+  font-family: inherit;
+  transition: transform 0.06s ease, filter 0.15s ease;
+}
+button:active { transform: translateY(1px); }
+
+#playBtn, #genBtn {
+  width: 100%;
+  margin-top: 16px;
+  padding: 13px;
+  font-size: 15px;
+  font-weight: 700;
+  color: white;
+  background: linear-gradient(90deg, var(--accent), var(--accent2));
+}
+#playBtn:hover, #genBtn:hover { filter: brightness(1.08); }
+#genBtn:disabled { opacity: 0.6; cursor: progress; }
+
+#closeGen {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text);
+  width: 32px;
+  height: 32px;
+  font-size: 15px;
+}
+
+.quick {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+.chip {
+  padding: 7px 12px;
+  font-size: 12.5px;
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+.chip:hover { background: rgba(90, 140, 255, 0.22); }
+
+.status {
+  margin-top: 12px;
+  font-size: 13px;
+  min-height: 18px;
+  color: var(--muted);
+}
+.status.error { color: #ff8a8a; }
+.status.ok { color: #7ee0a0; }
+
+details#settings {
+  margin-top: 18px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  padding-top: 8px;
+}
+summary { cursor: pointer; font-size: 13px; color: var(--text); padding: 6px 0; }
